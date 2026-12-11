@@ -18,21 +18,30 @@
   <link rel="preload" as="fetch" href="nodes.json" crossorigin>
 
   <link rel="canonical" id="canonical" href="https://nodes.xmr.support/" />
+  <link rel="alternate" hreflang="en" href="https://nodes.xmr.support/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://nodes.xmr.support/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://nodes.xmr.support/" />
   <link rel="manifest" href="site.webmanifest" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
 
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
   <meta property="og:site_name" content="Monero Nodes Dashboard" />
   <meta property="og:title" content="Monero Nodes: Live Monero Public Nodes List" />
   <meta property="og:description" content="Search and filter active Monero public nodes across clearnet, Tor onion, and I2P. Fast loading, privacy-focused, and mobile-friendly." />
   <meta property="og:url" id="og-url" content="https://nodes.xmr.support/" />
   <meta property="og:image" content="https://nodes.xmr.support/assets/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Monero Public Nodes Dashboard preview" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Monero Nodes: Live Monero Public Nodes List" />
   <meta name="twitter:description" content="Find reliable Monero public nodes. Live Monero node list and status view for clearnet, onion, and I2P." />
   <meta name="twitter:image" content="https://nodes.xmr.support/assets/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Monero Public Nodes Dashboard preview" />
 
   <style>
     :root {
@@ -1023,6 +1032,22 @@
           "@type": "Answer",
           "text": "Clearnet nodes connect over the regular internet. Tor (onion) nodes route traffic through the Tor anonymity network for enhanced IP privacy. I2P nodes use the Invisible Internet Project network, another privacy overlay. Tor and I2P nodes provide stronger privacy but may be slower."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I add a Monero remote node in Cake Wallet, Feather, Monero GUI, or Monerujo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Select any node in the dashboard to copy its hostname and port separately. Enter the hostname (without http:// or https://) and port into your wallet's node settings, and enable SSL/TLS if the endpoint uses https://."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to use a Monero public remote node?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A remote node cannot steal your XMR, access your seed or spend keys, or view your balance and recipients. However, a clearnet remote node can see your IP address and transaction broadcast timing unless you connect over Tor, I2P, or a trusted VPN."
+        }
       }
     ]
   }
@@ -1173,7 +1198,218 @@
                 </tr>
               </thead>
               <tbody id="rows-clear">
-                <tr><td colspan="2" class="muted" data-i18n="loading">Loading...</td></tr>
+                <!-- STATIC_NODES_START:clear -->
+                <tr class="pinned">
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://xmr.support:18081" onclick="selectNodeByUrl(this.dataset.url)">http://xmr.support:18081</button>
+                      <div class="badges"><span class="badge badge-rec">Recommended</span><span class="badge badge-http">HTTP</span><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://xmr.support:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://xmr.support:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://nodes.hashvault.pro:18081" onclick="selectNodeByUrl(this.dataset.url)">http://nodes.hashvault.pro:18081</button>
+                      <div class="badges"><span class="badge badge-http">HTTP</span><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://nodes.hashvault.pro:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://nodes.hashvault.pro:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://node1.xmr-tw.org:18081" onclick="selectNodeByUrl(this.dataset.url)">http://node1.xmr-tw.org:18081</button>
+                      <div class="badges"><span class="badge badge-http">HTTP</span><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://node1.xmr-tw.org:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://node1.xmr-tw.org:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://xmr-de-2.boldsuck.org:18081" onclick="selectNodeByUrl(this.dataset.url)">http://xmr-de-2.boldsuck.org:18081</button>
+                      <div class="badges"><span class="badge badge-http">HTTP</span><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://xmr-de-2.boldsuck.org:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://xmr-de-2.boldsuck.org:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://opennode.xmr-tw.org:18089" onclick="selectNodeByUrl(this.dataset.url)">http://opennode.xmr-tw.org:18089</button>
+                      <div class="badges"><span class="badge badge-http">HTTP</span><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://opennode.xmr-tw.org:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://opennode.xmr-tw.org:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="https://anstee.dev:18081" onclick="selectNodeByUrl(this.dataset.url)">https://anstee.dev:18081</button>
+                      <div class="badges"><span class="badge badge-tls">HTTPS</span><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="https://anstee.dev:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="https://anstee.dev:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://xmr-node.cakewallet.com:18081" onclick="selectNodeByUrl(this.dataset.url)">http://xmr-node.cakewallet.com:18081</button>
+                      <div class="badges"><span class="badge badge-http">HTTP</span><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://xmr-node.cakewallet.com:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://xmr-node.cakewallet.com:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="https://kowalski.fiatfaucet.com" onclick="selectNodeByUrl(this.dataset.url)">https://kowalski.fiatfaucet.com</button>
+                      <div class="badges"><span class="badge badge-tls">HTTPS</span><span class="badge badge-cors">CORS</span><span class="badge badge-port">:443</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="https://kowalski.fiatfaucet.com" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="https://kowalski.fiatfaucet.com" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="https://dewitte.fiatfaucet.com" onclick="selectNodeByUrl(this.dataset.url)">https://dewitte.fiatfaucet.com</button>
+                      <div class="badges"><span class="badge badge-tls">HTTPS</span><span class="badge badge-cors">CORS</span><span class="badge badge-port">:443</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="https://dewitte.fiatfaucet.com" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="https://dewitte.fiatfaucet.com" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://node2.monerodevs.org:18089" onclick="selectNodeByUrl(this.dataset.url)">http://node2.monerodevs.org:18089</button>
+                      <div class="badges"><span class="badge badge-http">HTTP</span><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://node2.monerodevs.org:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://node2.monerodevs.org:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://node.richfowler.net:18089" onclick="selectNodeByUrl(this.dataset.url)">http://node.richfowler.net:18089</button>
+                      <div class="badges"><span class="badge badge-http">HTTP</span><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://node.richfowler.net:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://node.richfowler.net:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://nodex.monerujo.io:18081" onclick="selectNodeByUrl(this.dataset.url)">http://nodex.monerujo.io:18081</button>
+                      <div class="badges"><span class="badge badge-http">HTTP</span><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://nodex.monerujo.io:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://nodex.monerujo.io:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://monero.homelinux.org:18081" onclick="selectNodeByUrl(this.dataset.url)">http://monero.homelinux.org:18081</button>
+                      <div class="badges"><span class="badge badge-http">HTTP</span><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://monero.homelinux.org:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://monero.homelinux.org:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://node3.monerodevs.org:18089" onclick="selectNodeByUrl(this.dataset.url)">http://node3.monerodevs.org:18089</button>
+                      <div class="badges"><span class="badge badge-http">HTTP</span><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://node3.monerodevs.org:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://node3.monerodevs.org:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="https://xmr.marritt.ca" onclick="selectNodeByUrl(this.dataset.url)">https://xmr.marritt.ca</button>
+                      <div class="badges"><span class="badge badge-tls">HTTPS</span><span class="badge badge-port">:443</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="https://xmr.marritt.ca" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="https://xmr.marritt.ca" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- STATIC_NODES_END:clear -->
               </tbody>
             </table>
           </div>
@@ -1193,7 +1429,218 @@
                 </tr>
               </thead>
               <tbody id="rows-onion">
-                <tr><td colspan="2" class="muted" data-i18n="loading">Loading...</td></tr>
+                <!-- STATIC_NODES_START:onion -->
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://moneronkvv2hu2anvcc5b4qd5y7strnc2ob6khqsrtikmhocyvjpdjyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">http://moneronkvv2hu2anvcc5b4qd5y7strnc2ob6khqsrtikmhocyvjpdjyd.onion:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://moneronkvv2hu2anvcc5b4qd5y7strnc2ob6khqsrtikmhocyvjpdjyd.onion:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://moneronkvv2hu2anvcc5b4qd5y7strnc2ob6khqsrtikmhocyvjpdjyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://moneroexnovtlp4datcwbgjznnulgm7q34wcl6r4gcvccruhkceb2xyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">http://moneroexnovtlp4datcwbgjznnulgm7q34wcl6r4gcvccruhkceb2xyd.onion:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://moneroexnovtlp4datcwbgjznnulgm7q34wcl6r4gcvccruhkceb2xyd.onion:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://moneroexnovtlp4datcwbgjznnulgm7q34wcl6r4gcvccruhkceb2xyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://monerof5eqykw3hfrjmb66v7r4ft4hlilfzjw5q4huwolttutjuc5dyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">http://monerof5eqykw3hfrjmb66v7r4ft4hlilfzjw5q4huwolttutjuc5dyd.onion:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://monerof5eqykw3hfrjmb66v7r4ft4hlilfzjw5q4huwolttutjuc5dyd.onion:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://monerof5eqykw3hfrjmb66v7r4ft4hlilfzjw5q4huwolttutjuc5dyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://monero3x5yrb7tsalxx64tr2qhfw54xy3eudhswvpaskfvsdk2tzb3id.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">http://monero3x5yrb7tsalxx64tr2qhfw54xy3eudhswvpaskfvsdk2tzb3id.onion:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://monero3x5yrb7tsalxx64tr2qhfw54xy3eudhswvpaskfvsdk2tzb3id.onion:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://monero3x5yrb7tsalxx64tr2qhfw54xy3eudhswvpaskfvsdk2tzb3id.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://plowsoffjexmxalw73tkjmf422gq6575fc7vicuu4javzn2ynnte6tyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">http://plowsoffjexmxalw73tkjmf422gq6575fc7vicuu4javzn2ynnte6tyd.onion:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://plowsoffjexmxalw73tkjmf422gq6575fc7vicuu4javzn2ynnte6tyd.onion:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://plowsoffjexmxalw73tkjmf422gq6575fc7vicuu4javzn2ynnte6tyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://ulmlrardljg3r6urejlm6c2tikp3krvkupmdnueahmj33vl5ztez7jqd.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">http://ulmlrardljg3r6urejlm6c2tikp3krvkupmdnueahmj33vl5ztez7jqd.onion:18081</button>
+                      <div class="badges"><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://ulmlrardljg3r6urejlm6c2tikp3krvkupmdnueahmj33vl5ztez7jqd.onion:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://ulmlrardljg3r6urejlm6c2tikp3krvkupmdnueahmj33vl5ztez7jqd.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://ncbkcouzbqzcskr3dy26bvgzztpt7ywtjd2ly2bpv5c5zfxoht7gthad.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">http://ncbkcouzbqzcskr3dy26bvgzztpt7ywtjd2ly2bpv5c5zfxoht7gthad.onion:18081</button>
+                      <div class="badges"><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://ncbkcouzbqzcskr3dy26bvgzztpt7ywtjd2ly2bpv5c5zfxoht7gthad.onion:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://ncbkcouzbqzcskr3dy26bvgzztpt7ywtjd2ly2bpv5c5zfxoht7gthad.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://mexymskdcpunttj3kozziuw62aryumjggulew2kafk7rmvkmegrrgfyd.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">http://mexymskdcpunttj3kozziuw62aryumjggulew2kafk7rmvkmegrrgfyd.onion:18081</button>
+                      <div class="badges"><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://mexymskdcpunttj3kozziuw62aryumjggulew2kafk7rmvkmegrrgfyd.onion:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://mexymskdcpunttj3kozziuw62aryumjggulew2kafk7rmvkmegrrgfyd.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://azj7425hcyxzw6jxtvf3a4aw6t4rbdazywngq7jtrsoysk24btfycvad.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">http://azj7425hcyxzw6jxtvf3a4aw6t4rbdazywngq7jtrsoysk24btfycvad.onion:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://azj7425hcyxzw6jxtvf3a4aw6t4rbdazywngq7jtrsoysk24btfycvad.onion:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://azj7425hcyxzw6jxtvf3a4aw6t4rbdazywngq7jtrsoysk24btfycvad.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://plowsofe6cleftfmk2raiw5h2x66atrik3nja4bfd3zrfa2hdlgworad.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">http://plowsofe6cleftfmk2raiw5h2x66atrik3nja4bfd3zrfa2hdlgworad.onion:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://plowsofe6cleftfmk2raiw5h2x66atrik3nja4bfd3zrfa2hdlgworad.onion:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://plowsofe6cleftfmk2raiw5h2x66atrik3nja4bfd3zrfa2hdlgworad.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://rd4mzz6vxhchnbhz66w6u76632yhgkzypmvpcfbgrfbacmr5ob2f4zqd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">http://rd4mzz6vxhchnbhz66w6u76632yhgkzypmvpcfbgrfbacmr5ob2f4zqd.onion:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://rd4mzz6vxhchnbhz66w6u76632yhgkzypmvpcfbgrfbacmr5ob2f4zqd.onion:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://rd4mzz6vxhchnbhz66w6u76632yhgkzypmvpcfbgrfbacmr5ob2f4zqd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://i4jsfwmw22yjzzmzkoc7aahiaqlyhnykn5wxel43u3o5ibz2k4275jqd.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">http://i4jsfwmw22yjzzmzkoc7aahiaqlyhnykn5wxel43u3o5ibz2k4275jqd.onion:18081</button>
+                      <div class="badges"><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://i4jsfwmw22yjzzmzkoc7aahiaqlyhnykn5wxel43u3o5ibz2k4275jqd.onion:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://i4jsfwmw22yjzzmzkoc7aahiaqlyhnykn5wxel43u3o5ibz2k4275jqd.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://xmrrpcmyrz3imrldcwiqt4vm5asq2vefgzybamxdigx37p3ctfcjnsad.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">http://xmrrpcmyrz3imrldcwiqt4vm5asq2vefgzybamxdigx37p3ctfcjnsad.onion:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://xmrrpcmyrz3imrldcwiqt4vm5asq2vefgzybamxdigx37p3ctfcjnsad.onion:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://xmrrpcmyrz3imrldcwiqt4vm5asq2vefgzybamxdigx37p3ctfcjnsad.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://twiy7ceov5gskxlsqfsmlubbivse5duo3ro7xmrimrgfp3whwfmzi4id.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">http://twiy7ceov5gskxlsqfsmlubbivse5duo3ro7xmrimrgfp3whwfmzi4id.onion:18081</button>
+                      <div class="badges"><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://twiy7ceov5gskxlsqfsmlubbivse5duo3ro7xmrimrgfp3whwfmzi4id.onion:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://twiy7ceov5gskxlsqfsmlubbivse5duo3ro7xmrimrgfp3whwfmzi4id.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://waovyhgbeorma64p6cbomev4zfydua4s35gd3xdc5igtjqetzvwbtkyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">http://waovyhgbeorma64p6cbomev4zfydua4s35gd3xdc5igtjqetzvwbtkyd.onion:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://waovyhgbeorma64p6cbomev4zfydua4s35gd3xdc5igtjqetzvwbtkyd.onion:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://waovyhgbeorma64p6cbomev4zfydua4s35gd3xdc5igtjqetzvwbtkyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- STATIC_NODES_END:onion -->
               </tbody>
             </table>
           </div>
@@ -1213,7 +1660,218 @@
                 </tr>
               </thead>
               <tbody id="rows-i2p">
-                <tr><td colspan="2" class="muted" data-i18n="loading">Loading...</td></tr>
+                <!-- STATIC_NODES_START:i2p -->
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://5dmhmmaff5mqkgmz4haq5w2wrgobhelrat7lvbt27okojkzbx6hq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">http://5dmhmmaff5mqkgmz4haq5w2wrgobhelrat7lvbt27okojkzbx6hq.b32.i2p</button>
+                      <div class="badges"><span class="badge badge-port">:80</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://5dmhmmaff5mqkgmz4haq5w2wrgobhelrat7lvbt27okojkzbx6hq.b32.i2p" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://5dmhmmaff5mqkgmz4haq5w2wrgobhelrat7lvbt27okojkzbx6hq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p</button>
+                      <div class="badges"><span class="badge badge-port">:80</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18081" onclick="selectNodeByUrl(this.dataset.url)">http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18081</button>
+                      <div class="badges"><span class="badge badge-port">:18081</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18081" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18081" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://hzxw6kq4sghqxhcddudsk7xqfx7kom2bnn4unmzlir7b3xgbzckq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">http://hzxw6kq4sghqxhcddudsk7xqfx7kom2bnn4unmzlir7b3xgbzckq.b32.i2p</button>
+                      <div class="badges"><span class="badge badge-port">:80</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://hzxw6kq4sghqxhcddudsk7xqfx7kom2bnn4unmzlir7b3xgbzckq.b32.i2p" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://hzxw6kq4sghqxhcddudsk7xqfx7kom2bnn4unmzlir7b3xgbzckq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://iaed2tjx2k3bc6kxedl6lgymqfl7lzcawhtqglzc37faq3jawyda.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">http://iaed2tjx2k3bc6kxedl6lgymqfl7lzcawhtqglzc37faq3jawyda.b32.i2p:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://iaed2tjx2k3bc6kxedl6lgymqfl7lzcawhtqglzc37faq3jawyda.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://iaed2tjx2k3bc6kxedl6lgymqfl7lzcawhtqglzc37faq3jawyda.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://marske2mwfk2j74cgnegpif4suxjq5hwim37ti66shmyb5dlfkma.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">http://marske2mwfk2j74cgnegpif4suxjq5hwim37ti66shmyb5dlfkma.b32.i2p</button>
+                      <div class="badges"><span class="badge badge-port">:80</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://marske2mwfk2j74cgnegpif4suxjq5hwim37ti66shmyb5dlfkma.b32.i2p" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://marske2mwfk2j74cgnegpif4suxjq5hwim37ti66shmyb5dlfkma.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://pqcxbqj2dofuznciewt75w5t4lrwbqy44mrnfxyeggae4cyr65uq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">http://pqcxbqj2dofuznciewt75w5t4lrwbqy44mrnfxyeggae4cyr65uq.b32.i2p:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://pqcxbqj2dofuznciewt75w5t4lrwbqy44mrnfxyeggae4cyr65uq.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://pqcxbqj2dofuznciewt75w5t4lrwbqy44mrnfxyeggae4cyr65uq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://rpcxmrkhptor4duixkkhwcplrgp3u7ucw4mhr2b4zem77o24tlva.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">http://rpcxmrkhptor4duixkkhwcplrgp3u7ucw4mhr2b4zem77o24tlva.b32.i2p</button>
+                      <div class="badges"><span class="badge badge-port">:80</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://rpcxmrkhptor4duixkkhwcplrgp3u7ucw4mhr2b4zem77o24tlva.b32.i2p" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://rpcxmrkhptor4duixkkhwcplrgp3u7ucw4mhr2b4zem77o24tlva.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://xmrowl3ul32vpnvxpfrevgvi4sypxobwxde3tp2q76ndoyulc7oq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">http://xmrowl3ul32vpnvxpfrevgvi4sypxobwxde3tp2q76ndoyulc7oq.b32.i2p:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://xmrowl3ul32vpnvxpfrevgvi4sypxobwxde3tp2q76ndoyulc7oq.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://xmrowl3ul32vpnvxpfrevgvi4sypxobwxde3tp2q76ndoyulc7oq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://owl.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">http://owl.i2p:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://owl.i2p:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://owl.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://c3v3vu66gwpv2ybriqeelhg6l2srfvetxrix3wvzaxjwyc5frnwa.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">http://c3v3vu66gwpv2ybriqeelhg6l2srfvetxrix3wvzaxjwyc5frnwa.b32.i2p:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://c3v3vu66gwpv2ybriqeelhg6l2srfvetxrix3wvzaxjwyc5frnwa.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://c3v3vu66gwpv2ybriqeelhg6l2srfvetxrix3wvzaxjwyc5frnwa.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://ma4yeiegtwd6xaawno3afjna6fd427drfzh4ajk6wtdgfvhkgrwa.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">http://ma4yeiegtwd6xaawno3afjna6fd427drfzh4ajk6wtdgfvhkgrwa.b32.i2p:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://ma4yeiegtwd6xaawno3afjna6fd427drfzh4ajk6wtdgfvhkgrwa.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://ma4yeiegtwd6xaawno3afjna6fd427drfzh4ajk6wtdgfvhkgrwa.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://w3qab3hxzuitg32u5turvvs4tqvqf3jhgjrmrtsxub5eph4nwstq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">http://w3qab3hxzuitg32u5turvvs4tqvqf3jhgjrmrtsxub5eph4nwstq.b32.i2p</button>
+                      <div class="badges"><span class="badge badge-port">:80</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://w3qab3hxzuitg32u5turvvs4tqvqf3jhgjrmrtsxub5eph4nwstq.b32.i2p" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://w3qab3hxzuitg32u5turvvs4tqvqf3jhgjrmrtsxub5eph4nwstq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="node-main">
+                      <button type="button" class="node-url" data-url="http://i75xibel3zc6upzn77dtondl54qfbqfbwh7vpfvr46buxkrgpexq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">http://i75xibel3zc6upzn77dtondl54qfbqfbwh7vpfvr46buxkrgpexq.b32.i2p:18089</button>
+                      <div class="badges"><span class="badge badge-port">:18089</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" data-url="http://i75xibel3zc6upzn77dtondl54qfbqfbwh7vpfvr46buxkrgpexq.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">Copy</button>
+                      <button type="button" class="btn btn-sm" data-url="http://i75xibel3zc6upzn77dtondl54qfbqfbwh7vpfvr46buxkrgpexq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">Wallet Setup</button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- STATIC_NODES_END:i2p -->
               </tbody>
             </table>
           </div>
@@ -1349,11 +2007,6 @@
 
   <script>
     const $ = id => document.getElementById(id);
-
-    // Dynamic canonical/OG URL for GitHub Pages forks and custom domains
-    const pageUrl = location.origin + location.pathname;
-    $('canonical').setAttribute('href', pageUrl);
-    $('og-url').setAttribute('content', pageUrl);
 
     const i18n = {
       en: {
@@ -1568,11 +2221,16 @@
       }
     };
 
-    let lang = localStorage.getItem('lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en');
+    const params = new URLSearchParams(location.search);
+    const urlLang = params.get('lang');
+    let lang = (urlLang === 'en' || urlLang === 'zh')
+      ? urlLang
+      : (document.documentElement.dataset.defaultLang || localStorage.getItem('lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en'));
 
-    const U = 'nodes.json';
+    const U = document.documentElement.dataset.nodesUrl || 'nodes.json';
     const st = {
       all: [],
+      loaded: false,
       tab: 'clear',
       filter: 'all',
       selected: null,
@@ -1717,7 +2375,7 @@
       $(`tab-${net}`).setAttribute('aria-selected', 'true');
       $(`content-${net}`).classList.add('active');
       updateFilterChipVisibility();
-      render();
+      if (st.loaded) render();
     }
 
     function openWallet(name) {
@@ -1733,7 +2391,7 @@
       document.querySelectorAll('.chip').forEach(c => {
         c.classList.toggle('active', c.dataset.filter === f);
       });
-      render();
+      if (st.loaded) render();
     }
 
     function clearSearch() {
@@ -1961,8 +2619,24 @@
       }
     });
 
+    const initTab = params.get('tab');
+    const initFilter = params.get('filter');
+    const initQuery = params.get('q');
+
+    if (initQuery) {
+      $('q').value = initQuery;
+      $('clear-q').classList.add('visible');
+    }
+    if (initTab && ['clear', 'onion', 'i2p'].includes(initTab)) {
+      openTab(initTab);
+    } else {
+      updateFilterChipVisibility();
+    }
+    if (initFilter && ['all', 'https', 'cors', '18089'].includes(initFilter)) {
+      setFilter(initFilter);
+    }
+
     updateLang();
-    updateFilterChipVisibility();
 
     (async () => {
       try {
@@ -1974,6 +2648,7 @@
           st.all.unshift(parseNode('clear', 'http://xmr.support:18081', webSet));
           st.all.unshift(parseNode('clear', 'https://xmr.support:18089', webSet));
         }
+        st.loaded = true;
         $('ts').textContent = new Date().toISOString();
         updateStats();
         render();
