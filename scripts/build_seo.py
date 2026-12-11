@@ -45,8 +45,8 @@ def parse_node(net: str, raw_url: str, web_set: set) -> dict:
 
 def render_static_rows(nodes: list, net: str, lang: str, limit: int = 15) -> str:
     labels = {
-        "en": {"rec": "Recommended", "tls": "HTTPS", "http": "HTTP", "cors": "CORS", "copy": "Copy", "setup": "Wallet Setup"},
-        "zh": {"rec": "官方推荐", "tls": "HTTPS", "http": "HTTP", "cors": "CORS", "copy": "复制", "setup": "钱包配置"},
+        "en": {"rec": "Recommended", "tls": "HTTPS", "http": "HTTP", "cors": "CORS", "copy": "Copy", "setup": "Setup"},
+        "zh": {"rec": "推荐", "tls": "HTTPS", "http": "HTTP", "cors": "CORS", "copy": "复制", "setup": "配置"},
     }[lang]
     rows = []
     for r in nodes[:limit]:
@@ -296,7 +296,7 @@ def build_zh_html(en_src: str, grouped: dict) -> str:
             )
 
     body_html = body_html.replace(
-        'placeholder="Filter by URL, hostname, or port (press /)"',
+        'placeholder="Search host, URL, or port (press /)"',
         f'placeholder="{html.escape(zh["placeholder"], quote=True)}"',
     )
     body_html = body_html.replace("<span>中文</span>", "<span>English</span>")

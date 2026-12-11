@@ -1045,12 +1045,12 @@
         <div class="brand">
           <img class="brand-logo" src="../assets/img/monero-icon-opt.png" alt="Monero logo" width="40" height="40" />
           <div class="brand-text">
-            <span class="brand-eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="eyebrow">门罗币 (Monero) 实时公共节点目录</span></span>
+            <span class="brand-eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="eyebrow">实时 XMR 节点</span></span>
             <h1 data-i18n="title">门罗币公共节点</h1>
           </div>
         </div>
         <div class="top-actions">
-          <a class="nav-pill" href="#wallet-guide" data-i18n="nav_guide">连接指南</a>
+          <a class="nav-pill" href="#wallet-guide" data-i18n="nav_guide">钱包设置</a>
           <a class="nav-pill" href="#privacy-guide" data-i18n="nav_privacy">隐私须知</a>
           <button class="nav-pill" type="button" onclick="toggleLang()" id="lang-btn">
             <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
@@ -1058,26 +1058,26 @@
           </button>
         </div>
       </div>
-      <p class="hero-sub" data-i18n="hero_sub">浏览社区运营的明网、Tor (洋葱) 和 I2P 门罗币远程节点。一键复制主机名、端口和 SSL 配置到钱包——无需本地同步全节点区块链。</p>
+      <p class="hero-sub" data-i18n="hero_sub">提供明网、Tor 和 I2P 门罗币公共远程节点。选好节点，复制主机与端口即可连接。</p>
 
       <div class="stats-grid" aria-label="Network summary">
         <button class="stat-card" type="button" onclick="openTab('clear')">
-          <span class="stat-label" data-i18n="stat_clear">明网节点</span>
+          <span class="stat-label" data-i18n="stat_clear">明网</span>
           <span class="stat-val" id="stat-clear-val">—</span>
           <span class="stat-sub" id="stat-tls-sub">—</span>
         </button>
         <button class="stat-card" type="button" onclick="openTab('onion')">
           <span class="stat-label" data-i18n="stat_onion">Tor (.onion)</span>
           <span class="stat-val" id="stat-onion-val">—</span>
-          <span class="stat-sub" data-i18n="stat_onion_sub">隐藏 IP 隐私网络</span>
+          <span class="stat-sub" data-i18n="stat_onion_sub">隐藏 IP</span>
         </button>
         <button class="stat-card" type="button" onclick="openTab('i2p')">
           <span class="stat-label" data-i18n="stat_i2p">I2P (.b32.i2p)</span>
           <span class="stat-val" id="stat-i2p-val">—</span>
-          <span class="stat-sub" data-i18n="stat_i2p_sub">大蒜路由匿名网络</span>
+          <span class="stat-sub" data-i18n="stat_i2p_sub">I2P 匿名网络</span>
         </button>
         <div class="stat-card static">
-          <span class="stat-label" data-i18n="stat_total">节点总数</span>
+          <span class="stat-label" data-i18n="stat_total">总计</span>
           <span class="stat-val" id="stat-total-val">—</span>
           <span class="stat-sub" id="stat-cors-sub">—</span>
         </div>
@@ -1086,7 +1086,7 @@
 
     <main>
       <section id="live-table" aria-labelledby="live-title">
-        <h2 id="live-title" data-i18n="live_title">门罗币 (Monero) 公共节点实时列表</h2>
+        <h2 id="live-title" data-i18n="live_title">公共节点列表</h2>
 
         <div class="controls-panel">
           <div class="bar">
@@ -1094,22 +1094,22 @@
               <span class="search-icon" aria-hidden="true">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               </span>
-              <label class="sr-only" for="q">Filter by URL, host, or port</label>
-              <input id="q" placeholder="按 URL、主机名或端口搜索过滤 (按 / 聚焦)" autocomplete="off" data-i18n-ph="placeholder" />
+              <label class="sr-only" for="q">Search host, URL, or port</label>
+              <input id="q" placeholder="搜索主机名、URL 或端口 (按 /)" autocomplete="off" data-i18n-ph="placeholder" />
               <button class="clear-btn" type="button" id="clear-q" aria-label="Clear search" onclick="clearSearch()">×</button>
             </div>
             <button class="btn btn-accent" type="button" onclick="pickRandomNode()" id="random-btn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15 21 21"/><path d="M4 4l5 5"/></svg>
-              <span data-i18n="random_btn">随机推荐节点</span>
+              <span data-i18n="random_btn">随机节点</span>
             </button>
           </div>
 
           <div class="filter-row">
             <div class="chips" role="group" aria-label="Node filters">
               <button class="chip active" type="button" data-filter="all" onclick="setFilter('all')" data-i18n="flt_all">全部</button>
-              <button class="chip" type="button" data-filter="https" onclick="setFilter('https')" data-i18n="flt_https">仅 HTTPS / SSL</button>
+              <button class="chip" type="button" data-filter="https" onclick="setFilter('https')" data-i18n="flt_https">仅 HTTPS</button>
               <button class="chip" type="button" data-filter="cors" onclick="setFilter('cors')" data-i18n="flt_cors">网页 / CORS</button>
-              <button class="chip" type="button" data-filter="18089" onclick="setFilter('18089')" data-i18n="flt_18089">受限公共 RPC (18089)</button>
+              <button class="chip" type="button" data-filter="18089" onclick="setFilter('18089')" data-i18n="flt_18089">18089 端口</button>
             </div>
             <span class="count-pill" id="count" aria-live="polite">0 nodes</span>
           </div>
@@ -1118,15 +1118,15 @@
         <div class="helper-card" id="helper-card" aria-live="polite">
           <div class="helper-head">
             <div>
-              <h3 class="helper-title" data-i18n="helper_title">钱包连接参数助手</h3>
-              <p class="helper-sub" data-i18n="helper_sub">将以下拆解好的参数直接粘贴到 Cake Wallet、Feather、官方 GUI 或 Monerujo 钱包中。</p>
+              <h3 class="helper-title" data-i18n="helper_title">连接参数</h3>
+              <p class="helper-sub" data-i18n="helper_sub">复制到钱包节点设置中：</p>
             </div>
             <button class="helper-close" type="button" onclick="closeHelper()" aria-label="Close helper">×</button>
           </div>
           <div class="helper-grid">
             <div class="helper-field">
               <div class="helper-field-meta">
-                <div class="helper-field-label" data-i18n="hlp_host">节点地址 / 主机名</div>
+                <div class="helper-field-label" data-i18n="hlp_host">主机名</div>
                 <div class="helper-field-val" id="hlp-host">—</div>
               </div>
               <button class="btn btn-sm" type="button" id="hlp-copy-host" onclick="copyHelperField('host')" data-i18n="copy">复制</button>
@@ -1140,13 +1140,13 @@
             </div>
             <div class="helper-field">
               <div class="helper-field-meta">
-                <div class="helper-field-label" data-i18n="hlp_ssl">SSL / TLS</div>
+                <div class="helper-field-label" data-i18n="hlp_ssl">SSL</div>
                 <div class="helper-field-val" id="hlp-ssl">—</div>
               </div>
             </div>
           </div>
           <div class="helper-actions">
-            <button class="btn btn-sm btn-accent" type="button" id="hlp-copy-url" onclick="copyHelperField('url')" data-i18n="copy_url">复制完整 URL</button>
+            <button class="btn btn-sm btn-accent" type="button" id="hlp-copy-url" onclick="copyHelperField('url')" data-i18n="copy_url">复制 URL</button>
             <button class="btn btn-sm" type="button" id="hlp-test-btn" onclick="testSelectedNode()" data-i18n="test_rpc">测试 RPC</button>
             <span class="rpc-result" id="hlp-rpc-status"></span>
           </div>
@@ -1154,26 +1154,26 @@
 
         <div class="tabs" role="tablist">
           <button class="tab active" role="tab" id="tab-clear" aria-selected="true" onclick="openTab('clear')">
-            <span data-i18n="tab_clear">明网节点</span>
+            <span data-i18n="tab_clear">明网</span>
             <span class="tab-badge" id="badge-clear">0</span>
           </button>
           <button class="tab" role="tab" id="tab-onion" aria-selected="false" onclick="openTab('onion')">
-            <span data-i18n="tab_onion">Tor (洋葱) 节点</span>
+            <span data-i18n="tab_onion">Tor (洋葱)</span>
             <span class="tab-badge" id="badge-onion">0</span>
           </button>
           <button class="tab" role="tab" id="tab-i2p" aria-selected="false" onclick="openTab('i2p')">
-            <span data-i18n="tab_i2p">I2P 节点</span>
+            <span data-i18n="tab_i2p">I2P</span>
             <span class="tab-badge" id="badge-i2p">0</span>
           </button>
         </div>
 
         <div id="content-clear" class="tab-content active" role="tabpanel" aria-labelledby="tab-clear">
-          <div class="net-tip" data-i18n="tip_clear"><strong>明网提示：</strong> 新手最快、最容易上手。建议优先选择带 <strong>HTTPS</strong> 标记的节点，以确保钱包与节点间的通信加密。</div>
+          <div class="net-tip" data-i18n="tip_clear">速度最快，明网优先选 <strong>HTTPS</strong>。</div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th data-i18n="node_url">节点端点</th>
+                  <th data-i18n="node_url">节点</th>
                   <th style="text-align:right" data-i18n="actions">操作</th>
                 </tr>
               </thead>
@@ -1183,13 +1183,13 @@
                   <td>
                     <div class="node-main">
                       <button type="button" class="node-url" data-url="http://xmr.support:18081" onclick="selectNodeByUrl(this.dataset.url)">http://xmr.support:18081</button>
-                      <div class="badges"><span class="badge badge-rec">官方推荐</span><span class="badge badge-http">HTTP</span><span class="badge badge-port">:18081</span></div>
+                      <div class="badges"><span class="badge badge-rec">推荐</span><span class="badge badge-http">HTTP</span><span class="badge badge-port">:18081</span></div>
                     </div>
                   </td>
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://xmr.support:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://xmr.support:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://xmr.support:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1203,7 +1203,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://nodes.hashvault.pro:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://nodes.hashvault.pro:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://nodes.hashvault.pro:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1217,7 +1217,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://node1.xmr-tw.org:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://node1.xmr-tw.org:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://node1.xmr-tw.org:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1231,7 +1231,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://xmr-de-2.boldsuck.org:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://xmr-de-2.boldsuck.org:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://xmr-de-2.boldsuck.org:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1245,7 +1245,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://opennode.xmr-tw.org:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://opennode.xmr-tw.org:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://opennode.xmr-tw.org:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1259,7 +1259,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="https://anstee.dev:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="https://anstee.dev:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="https://anstee.dev:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1273,7 +1273,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://xmr-node.cakewallet.com:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://xmr-node.cakewallet.com:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://xmr-node.cakewallet.com:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1287,7 +1287,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="https://kowalski.fiatfaucet.com" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="https://kowalski.fiatfaucet.com" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="https://kowalski.fiatfaucet.com" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1301,7 +1301,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="https://dewitte.fiatfaucet.com" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="https://dewitte.fiatfaucet.com" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="https://dewitte.fiatfaucet.com" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1315,7 +1315,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://node2.monerodevs.org:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://node2.monerodevs.org:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://node2.monerodevs.org:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1329,7 +1329,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://node.richfowler.net:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://node.richfowler.net:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://node.richfowler.net:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1343,7 +1343,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://nodex.monerujo.io:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://nodex.monerujo.io:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://nodex.monerujo.io:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1357,7 +1357,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://monero.homelinux.org:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://monero.homelinux.org:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://monero.homelinux.org:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1371,7 +1371,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://node3.monerodevs.org:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://node3.monerodevs.org:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://node3.monerodevs.org:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1385,7 +1385,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="https://xmr.marritt.ca" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="https://xmr.marritt.ca" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="https://xmr.marritt.ca" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1397,12 +1397,12 @@
         </div>
 
         <div id="content-onion" class="tab-content" role="tabpanel" aria-labelledby="tab-onion">
-          <div class="net-tip" data-i18n="tip_onion"><strong>Tor (.onion) 提示：</strong> 可对节点运营者隐藏您的真实 IP 地址。连接前请在钱包（Feather、Cake Wallet、Monerujo）中启用内置 Tor 或 Orbot。</div>
+          <div class="net-tip" data-i18n="tip_onion">可隐藏真实 IP，需在钱包里先启用 Tor 或 Orbot。</div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th data-i18n="node_url">节点端点</th>
+                  <th data-i18n="node_url">节点</th>
                   <th style="text-align:right" data-i18n="actions">操作</th>
                 </tr>
               </thead>
@@ -1418,7 +1418,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://moneronkvv2hu2anvcc5b4qd5y7strnc2ob6khqsrtikmhocyvjpdjyd.onion:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://moneronkvv2hu2anvcc5b4qd5y7strnc2ob6khqsrtikmhocyvjpdjyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://moneronkvv2hu2anvcc5b4qd5y7strnc2ob6khqsrtikmhocyvjpdjyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1432,7 +1432,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://moneroexnovtlp4datcwbgjznnulgm7q34wcl6r4gcvccruhkceb2xyd.onion:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://moneroexnovtlp4datcwbgjznnulgm7q34wcl6r4gcvccruhkceb2xyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://moneroexnovtlp4datcwbgjznnulgm7q34wcl6r4gcvccruhkceb2xyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1446,7 +1446,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://monerof5eqykw3hfrjmb66v7r4ft4hlilfzjw5q4huwolttutjuc5dyd.onion:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://monerof5eqykw3hfrjmb66v7r4ft4hlilfzjw5q4huwolttutjuc5dyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://monerof5eqykw3hfrjmb66v7r4ft4hlilfzjw5q4huwolttutjuc5dyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1460,7 +1460,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://monero3x5yrb7tsalxx64tr2qhfw54xy3eudhswvpaskfvsdk2tzb3id.onion:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://monero3x5yrb7tsalxx64tr2qhfw54xy3eudhswvpaskfvsdk2tzb3id.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://monero3x5yrb7tsalxx64tr2qhfw54xy3eudhswvpaskfvsdk2tzb3id.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1474,7 +1474,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://plowsoffjexmxalw73tkjmf422gq6575fc7vicuu4javzn2ynnte6tyd.onion:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://plowsoffjexmxalw73tkjmf422gq6575fc7vicuu4javzn2ynnte6tyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://plowsoffjexmxalw73tkjmf422gq6575fc7vicuu4javzn2ynnte6tyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1488,7 +1488,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://ulmlrardljg3r6urejlm6c2tikp3krvkupmdnueahmj33vl5ztez7jqd.onion:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://ulmlrardljg3r6urejlm6c2tikp3krvkupmdnueahmj33vl5ztez7jqd.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://ulmlrardljg3r6urejlm6c2tikp3krvkupmdnueahmj33vl5ztez7jqd.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1502,7 +1502,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://ncbkcouzbqzcskr3dy26bvgzztpt7ywtjd2ly2bpv5c5zfxoht7gthad.onion:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://ncbkcouzbqzcskr3dy26bvgzztpt7ywtjd2ly2bpv5c5zfxoht7gthad.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://ncbkcouzbqzcskr3dy26bvgzztpt7ywtjd2ly2bpv5c5zfxoht7gthad.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1516,7 +1516,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://mexymskdcpunttj3kozziuw62aryumjggulew2kafk7rmvkmegrrgfyd.onion:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://mexymskdcpunttj3kozziuw62aryumjggulew2kafk7rmvkmegrrgfyd.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://mexymskdcpunttj3kozziuw62aryumjggulew2kafk7rmvkmegrrgfyd.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1530,7 +1530,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://azj7425hcyxzw6jxtvf3a4aw6t4rbdazywngq7jtrsoysk24btfycvad.onion:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://azj7425hcyxzw6jxtvf3a4aw6t4rbdazywngq7jtrsoysk24btfycvad.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://azj7425hcyxzw6jxtvf3a4aw6t4rbdazywngq7jtrsoysk24btfycvad.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1544,7 +1544,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://plowsofe6cleftfmk2raiw5h2x66atrik3nja4bfd3zrfa2hdlgworad.onion:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://plowsofe6cleftfmk2raiw5h2x66atrik3nja4bfd3zrfa2hdlgworad.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://plowsofe6cleftfmk2raiw5h2x66atrik3nja4bfd3zrfa2hdlgworad.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1558,7 +1558,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://rd4mzz6vxhchnbhz66w6u76632yhgkzypmvpcfbgrfbacmr5ob2f4zqd.onion:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://rd4mzz6vxhchnbhz66w6u76632yhgkzypmvpcfbgrfbacmr5ob2f4zqd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://rd4mzz6vxhchnbhz66w6u76632yhgkzypmvpcfbgrfbacmr5ob2f4zqd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1572,7 +1572,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://i4jsfwmw22yjzzmzkoc7aahiaqlyhnykn5wxel43u3o5ibz2k4275jqd.onion:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://i4jsfwmw22yjzzmzkoc7aahiaqlyhnykn5wxel43u3o5ibz2k4275jqd.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://i4jsfwmw22yjzzmzkoc7aahiaqlyhnykn5wxel43u3o5ibz2k4275jqd.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1586,7 +1586,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://xmrrpcmyrz3imrldcwiqt4vm5asq2vefgzybamxdigx37p3ctfcjnsad.onion:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://xmrrpcmyrz3imrldcwiqt4vm5asq2vefgzybamxdigx37p3ctfcjnsad.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://xmrrpcmyrz3imrldcwiqt4vm5asq2vefgzybamxdigx37p3ctfcjnsad.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1600,7 +1600,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://twiy7ceov5gskxlsqfsmlubbivse5duo3ro7xmrimrgfp3whwfmzi4id.onion:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://twiy7ceov5gskxlsqfsmlubbivse5duo3ro7xmrimrgfp3whwfmzi4id.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://twiy7ceov5gskxlsqfsmlubbivse5duo3ro7xmrimrgfp3whwfmzi4id.onion:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1614,7 +1614,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://waovyhgbeorma64p6cbomev4zfydua4s35gd3xdc5igtjqetzvwbtkyd.onion:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://waovyhgbeorma64p6cbomev4zfydua4s35gd3xdc5igtjqetzvwbtkyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://waovyhgbeorma64p6cbomev4zfydua4s35gd3xdc5igtjqetzvwbtkyd.onion:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1626,12 +1626,12 @@
         </div>
 
         <div id="content-i2p" class="tab-content" role="tabpanel" aria-labelledby="tab-i2p">
-          <div class="net-tip" data-i18n="tip_i2p"><strong>I2P (.b32.i2p) 提示：</strong> 基于 I2P 网络提供高强度匿名性。需要本地运行 I2P 路由器（如 <code>i2pd</code>）并在钱包中配置代理。</div>
+          <div class="net-tip" data-i18n="tip_i2p">需在本地运行 I2P 路由器（如 <code>i2pd</code>）并在钱包中设置代理。</div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th data-i18n="node_url">节点端点</th>
+                  <th data-i18n="node_url">节点</th>
                   <th style="text-align:right" data-i18n="actions">操作</th>
                 </tr>
               </thead>
@@ -1647,7 +1647,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://5dmhmmaff5mqkgmz4haq5w2wrgobhelrat7lvbt27okojkzbx6hq.b32.i2p" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://5dmhmmaff5mqkgmz4haq5w2wrgobhelrat7lvbt27okojkzbx6hq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://5dmhmmaff5mqkgmz4haq5w2wrgobhelrat7lvbt27okojkzbx6hq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1661,7 +1661,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1675,7 +1675,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18081" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18081" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18081" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1689,7 +1689,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://a3olfpvkva7kxfvhbqtslxfpvlzivwftuc6tvpy4mk2cvjqz2dwq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1703,7 +1703,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://hzxw6kq4sghqxhcddudsk7xqfx7kom2bnn4unmzlir7b3xgbzckq.b32.i2p" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://hzxw6kq4sghqxhcddudsk7xqfx7kom2bnn4unmzlir7b3xgbzckq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://hzxw6kq4sghqxhcddudsk7xqfx7kom2bnn4unmzlir7b3xgbzckq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1717,7 +1717,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://iaed2tjx2k3bc6kxedl6lgymqfl7lzcawhtqglzc37faq3jawyda.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://iaed2tjx2k3bc6kxedl6lgymqfl7lzcawhtqglzc37faq3jawyda.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://iaed2tjx2k3bc6kxedl6lgymqfl7lzcawhtqglzc37faq3jawyda.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1731,7 +1731,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://marske2mwfk2j74cgnegpif4suxjq5hwim37ti66shmyb5dlfkma.b32.i2p" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://marske2mwfk2j74cgnegpif4suxjq5hwim37ti66shmyb5dlfkma.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://marske2mwfk2j74cgnegpif4suxjq5hwim37ti66shmyb5dlfkma.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1745,7 +1745,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://pqcxbqj2dofuznciewt75w5t4lrwbqy44mrnfxyeggae4cyr65uq.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://pqcxbqj2dofuznciewt75w5t4lrwbqy44mrnfxyeggae4cyr65uq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://pqcxbqj2dofuznciewt75w5t4lrwbqy44mrnfxyeggae4cyr65uq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1759,7 +1759,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://rpcxmrkhptor4duixkkhwcplrgp3u7ucw4mhr2b4zem77o24tlva.b32.i2p" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://rpcxmrkhptor4duixkkhwcplrgp3u7ucw4mhr2b4zem77o24tlva.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://rpcxmrkhptor4duixkkhwcplrgp3u7ucw4mhr2b4zem77o24tlva.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1773,7 +1773,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://xmrowl3ul32vpnvxpfrevgvi4sypxobwxde3tp2q76ndoyulc7oq.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://xmrowl3ul32vpnvxpfrevgvi4sypxobwxde3tp2q76ndoyulc7oq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://xmrowl3ul32vpnvxpfrevgvi4sypxobwxde3tp2q76ndoyulc7oq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1787,7 +1787,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://owl.i2p:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://owl.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://owl.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1801,7 +1801,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://c3v3vu66gwpv2ybriqeelhg6l2srfvetxrix3wvzaxjwyc5frnwa.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://c3v3vu66gwpv2ybriqeelhg6l2srfvetxrix3wvzaxjwyc5frnwa.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://c3v3vu66gwpv2ybriqeelhg6l2srfvetxrix3wvzaxjwyc5frnwa.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1815,7 +1815,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://ma4yeiegtwd6xaawno3afjna6fd427drfzh4ajk6wtdgfvhkgrwa.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://ma4yeiegtwd6xaawno3afjna6fd427drfzh4ajk6wtdgfvhkgrwa.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://ma4yeiegtwd6xaawno3afjna6fd427drfzh4ajk6wtdgfvhkgrwa.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1829,7 +1829,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://w3qab3hxzuitg32u5turvvs4tqvqf3jhgjrmrtsxub5eph4nwstq.b32.i2p" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://w3qab3hxzuitg32u5turvvs4tqvqf3jhgjrmrtsxub5eph4nwstq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://w3qab3hxzuitg32u5turvvs4tqvqf3jhgjrmrtsxub5eph4nwstq.b32.i2p" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1843,7 +1843,7 @@
                   <td>
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" data-url="http://i75xibel3zc6upzn77dtondl54qfbqfbwh7vpfvr46buxkrgpexq.b32.i2p:18089" onclick="copyText(this.dataset.url, this)">复制</button>
-                      <button type="button" class="btn btn-sm" data-url="http://i75xibel3zc6upzn77dtondl54qfbqfbwh7vpfvr46buxkrgpexq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">钱包配置</button>
+                      <button type="button" class="btn btn-sm" data-url="http://i75xibel3zc6upzn77dtondl54qfbqfbwh7vpfvr46buxkrgpexq.b32.i2p:18089" onclick="selectNodeByUrl(this.dataset.url)">配置</button>
                     </div>
                   </td>
                 </tr>
@@ -1856,106 +1856,99 @@
       </section>
 
       <section id="wallet-guide" aria-labelledby="guide-title">
-        <h2 id="guide-title" data-i18n="guide_title">新手快速指南：如何连接到钱包</h2>
+        <h2 id="guide-title" data-i18n="guide_title">钱包设置</h2>
         <div class="card-panel">
-          <p class="muted" style="margin-top:0" data-i18n="guide_intro">第一次使用门罗币远程节点？点击上方任意节点的 <strong>钱包配置</strong>（或 <strong>随机推荐节点</strong>）获取主机名、端口和 SSL 设置，然后按以下钱包步骤操作：</p>
+          <p class="muted" style="margin-top:0" data-i18n="guide_intro">点击上方任意节点的 <strong>配置</strong> 获取主机、端口和 SSL，然后按以下步骤操作：</p>
           <div class="wallet-tabs" role="tablist">
             <button class="wtab active" type="button" onclick="openWallet('cake')" id="wtab-cake">Cake Wallet</button>
-            <button class="wtab" type="button" onclick="openWallet('feather')" id="wtab-feather">Feather Wallet</button>
+            <button class="wtab" type="button" onclick="openWallet('feather')" id="wtab-feather">Feather</button>
             <button class="wtab" type="button" onclick="openWallet('gui')" id="wtab-gui">Monero GUI</button>
             <button class="wtab" type="button" onclick="openWallet('monerujo')" id="wtab-monerujo">Monerujo</button>
           </div>
 
           <div class="wallet-panel active" id="wpanel-cake" data-i18n="w_cake">
             <ol class="steps-list">
-          <li>打开 <strong>Cake Wallet</strong>，进入 <strong>菜单 → 连接与同步 (Connection &amp; Sync) → 管理节点 (Manage Nodes)</strong>。</li>
-          <li>点击 <strong>添加新节点</strong>，分别粘贴 <strong>节点地址 / 主机名</strong>（不要带 <code>http://</code> 或 <code>https://</code>）和 <strong>端口</strong>。</li>
-          <li>如果节点是 <code>https://</code>，请开启 <strong>使用 SSL</strong>（<code>http://</code>、<code>.onion</code> 或 <code>.b32.i2p</code> 请关闭）。</li>
-          <li>点击 <strong>测试 (Test)</strong> 验证连通性，然后选中启用即可。</li>
+          <li><strong>菜单 → 连接与同步 → 管理节点 → 添加新节点</strong></li>
+          <li>粘贴<strong>主机名</strong>（不带 <code>http://</code> 或 <code>https://</code>）和<strong>端口</strong>。</li>
+          <li><code>https://</code> 节点开启 <strong>SSL</strong>（<code>http://</code>、<code>.onion</code>、<code>.b32.i2p</code> 关闭）。</li>
+          <li>点 <strong>测试</strong> 验证后选中即可。</li>
         </ol>
           </div>
 
           <div class="wallet-panel" id="wpanel-feather" data-i18n="w_feather">
             <ol class="steps-list">
-          <li>打开 <strong>Feather Wallet</strong>，前往 <strong>File → Settings → Network → Node</strong>。</li>
-          <li>选择 <strong>Custom</strong> 自定义模式并点击 <strong>Add</strong>。</li>
-          <li>输入完整 URL 或 <strong>主机 + 端口</strong>；启用内置 Tor 后，Feather 会自动通过 Tor 连接 <code>.onion</code> 节点。</li>
-          <li>右键点击添加的节点并选择 <strong>Connect</strong>。</li>
+          <li><strong>File → Settings → Network → Node → Custom → Add</strong></li>
+          <li>填写 URL 或<strong>主机 + 端口</strong>（启用内置 Tor 后自动支持 <code>.onion</code>）。</li>
+          <li>右键节点 → <strong>Connect</strong>。</li>
         </ol>
           </div>
 
           <div class="wallet-panel" id="wpanel-gui" data-i18n="w_gui">
             <ol class="steps-list">
-          <li>在官方 <strong>Monero GUI</strong> 钱包中进入 <strong>设置 (Settings) → 节点 (Node) → 远程节点 (Remote node)</strong>（或在初始化时选择<strong>简易模式</strong>）。</li>
-          <li>输入 <strong>地址</strong>（仅主机名，如 <code>xmr.support</code>）和 <strong>端口</strong>（如 <code>18089</code> 或 <code>18081</code>）。</li>
-          <li>公共节点无需填写用户名和密码，点击 <strong>连接 (Connect)</strong> 即可。</li>
+          <li><strong>设置 → 节点 → 远程节点</strong>（或初始化选<strong>简易模式</strong>）。</li>
+          <li>填入<strong>地址</strong>（仅主机名，如 <code>xmr.support</code>）和<strong>端口</strong>。</li>
+          <li>用户名和密码留空 → <strong>连接</strong>。</li>
         </ol>
           </div>
 
           <div class="wallet-panel" id="wpanel-monerujo" data-i18n="w_monerujo">
             <ol class="steps-list">
-          <li>在 <strong>Monerujo</strong> 首页顶部点击当前节点栏，选择 <strong>Add Node</strong>。</li>
-          <li>粘贴 <strong>主机名</strong> 和 <strong>端口</strong>（例如 <code>18089</code>），可点击 <strong>Test</strong> 测试。</li>
-          <li>如需使用 <code>.onion</code> 节点，请先打开 <strong>Orbot</strong> 让 Monerujo 通过 Tor 路由流量。</li>
+          <li>点击顶部节点栏 → <strong>Add Node</strong>。</li>
+          <li>粘贴<strong>主机名</strong>和<strong>端口</strong>，点 <strong>Test</strong>。</li>
+          <li>使用 <code>.onion</code> 节点需先启动 <strong>Orbot</strong>。</li>
         </ol>
           </div>
         </div>
       </section>
 
       <section id="privacy-guide" aria-labelledby="privacy-title">
-        <h2 id="privacy-title" data-i18n="privacy_title">远程节点的隐私与安全须知</h2>
+        <h2 id="privacy-title" data-i18n="privacy_title">隐私与安全</h2>
         <div class="privacy-grid">
           <div class="privacy-box safe">
             <h3>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span data-i18n="priv_safe_t">远程节点【无法】做到：</span>
+              <span data-i18n="priv_safe_t">远程节点做不到：</span>
             </h3>
             <ul data-i18n="priv_safe_l">
-              <li><strong>无法盗取您的 XMR：</strong> 您的私钥和助记词永远不会离开您的设备。</li>
-          <li><strong>无法查看余额或收款人：</strong> 门罗币的隐身地址、RingCT 和环签名全程保障交易金额与地址隐私。</li>
-          <li><strong>无法伪造交易：</strong> 所有交易均在您本地钱包内完成签名后再广播。</li>
+              <li><strong>动用你的 XMR：</strong> 私钥和助记词始终留在本地。</li>
+          <li><strong>查看余额或收款人：</strong> 隐身地址、RingCT 和环签名全程加密。</li>
+          <li><strong>伪造交易：</strong> 交易在本地签名后再广播。</li>
             </ul>
           </div>
           <div class="privacy-box caution">
             <h3>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              <span data-i18n="priv_warn_t">使用远程节点需要注意：</span>
+              <span data-i18n="priv_warn_t">需要注意：</span>
             </h3>
             <ul data-i18n="priv_warn_l">
-              <li><strong>IP 地址与广播时间：</strong> 明网节点运营商能看到您的 IP 和广播时间——如需隐藏 IP，请使用 <strong>Tor (.onion)</strong>、<strong>I2P</strong> 或可信 VPN。</li>
-          <li><strong>传输加密：</strong> 纯 <code>http://</code> 明网通信未加密，明网环境下请优先选用 <code>https://</code> 节点。</li>
-          <li><strong>在线率波动：</strong> 公共节点由社区志愿者维护，如遇卡顿可通过 <strong>随机推荐节点</strong> 切换。</li>
+              <li><strong>IP 暴露：</strong> 明网节点能看到你的 IP 和广播时间，需要匿名请用 <strong>Tor</strong>、<strong>I2P</strong> 或 VPN。</li>
+          <li><strong>传输加密：</strong> 明网优先选 <code>https://</code>，避免明文 <code>http://</code>。</li>
+          <li><strong>节点波动：</strong> 公共节点由志愿者维护，离线时点<strong>随机节点</strong>切换即可。</li>
             </ul>
           </div>
         </div>
-        <div class="sovereign-callout" data-i18n="sovereign_tip"><strong>社区理念：</strong> 公共远程节点让新手和手机钱包用户能在几秒钟内使用门罗币。当您有条件时，非常建议在本地或家庭设备上运行自己的全节点，以实现最高主权与零元数据泄露！</div>
+        <div class="sovereign-callout" data-i18n="sovereign_tip">有条件时，运行自己的全节点最安全。</div>
       </section>
 
       <section id="overview" aria-labelledby="overview-title">
-        <h2 id="overview-title" data-i18n="overview">关于本目录</h2>
-        <p data-i18n="ov_p1">本仪表板是一个零依赖的轻量级目录界面，实时解析社区节点聚合器的数据。让您无需翻阅原始 JSON，即可快速搜索、筛选并复制明网、Tor 和 I2P 门罗币 RPC 节点。</p>
-        <ul style="line-height: 1.7; color: var(--muted);">
-          <li data-i18n="f1"><strong>多网络支持：</strong> 清晰分类展示明网、Tor (洋葱) 和 I2P 端点。</li>
-          <li data-i18n="f2"><strong>钱包友好格式：</strong> 自动拆解主机名、端口和 SSL 开关，一键复制即用。</li>
-          <li data-i18n="f3"><strong>隐私策略过滤：</strong> 主动排除裸 IP 明网节点，鼓励使用域名路由与匿名覆盖网络。</li>
-          <li data-i18n="f4"><strong>零追踪与开源：</strong> 纯原生 HTML/CSS/JS 构建，20 行分页秒级加载。</li>
-        </ul>
+        <h2 id="overview-title" data-i18n="overview">关于</h2>
+        <p class="muted" data-i18n="ov_p1">基于 monero.fail 节点列表的静态前端（每小时更新），自动过滤明网裸 IP 节点。</p>
       </section>
     </main>
 
     <footer style="display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 32px; padding-bottom: 20px;">
       <div class="donate-section" id="donate">
-        <h3 data-i18n="donate_title">☕ 支持本项目</h3>
+        <h3 data-i18n="donate_title">☕ 捐赠 XMR</h3>
         <img class="donate-qr" src="../assets/img/donate-qr.png" alt="Monero donation QR code" width="170" height="170" loading="lazy" />
         <div class="donate-addr" onclick="copyAddr(this)" title="Click to copy">
           85sEQjYXj59VKipYej8bciK7eNLQmekFyUPFGuJfGvTDYdKfWQZAVy6fbQDrPU9nbhSoZda19d1hmZmyVEBbnW8QLuCGGuR
-          <span class="copy-hint" data-i18n="donate_copy">点击复制 XMR 地址</span>
+          <span class="copy-hint" data-i18n="donate_copy">点击复制</span>
         </div>
       </div>
 
       <p class="muted" style="text-align: center; font-size: 0.9em; margin: 0;">
         <span data-i18n="source">数据源: </span><a target="_blank" rel="noopener" href="https://monero.fail/nodes.json">monero.fail/nodes.json</a>
-        <br/><span data-i18n="last_update">最后刷新: </span><span id="ts">loading...</span>
+        <br/><span data-i18n="last_update">加载时间: </span><span id="ts">loading...</span>
       </p>
 
       <div style="display: flex; gap: 20px; align-items: center;">
@@ -1963,7 +1956,7 @@
           <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor" style="transition: color 0.2s;" aria-hidden="true">
             <path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm9 3a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-.25-6.25a.75.75 0 0 0-1.5 0v3.5a.75.75 0 0 0 1.5 0v-3.5Z"></path>
           </svg>
-          <span data-i18n="issues">报告问题 / 留言评论</span>
+          <span data-i18n="issues">反馈问题</span>
         </a>
         <a href="https://github.com/tczee36/xmr-nodes" target="_blank" rel="noopener" aria-label="GitHub Repository" style="color: var(--muted); display: inline-flex; align-items: center; gap: 6px; font-size: 0.9em;">
           <svg height="22" width="22" viewBox="0 0 16 16" fill="currentColor" style="transition: color 0.2s;" aria-hidden="true">
@@ -1980,214 +1973,204 @@
 
     const i18n = {
       en: {
-        eyebrow: "Live XMR Remote Node Directory",
+        eyebrow: "Live XMR Nodes",
         title: "Monero Public Nodes",
-        nav_guide: "How to Connect",
-        nav_privacy: "Privacy Guide",
-        hero_sub: "Browse community-operated Monero remote nodes across Clearnet, Tor, and I2P. Copy host, port, and SSL details straight into your wallet—no local blockchain sync required.",
+        nav_guide: "Wallet Setup",
+        nav_privacy: "Privacy",
+        hero_sub: "Public Monero remote nodes for Clearnet, Tor, and I2P. Pick a node, copy host &amp; port, connect.",
         stat_clear: "Clearnet",
         stat_onion: "Tor (.onion)",
-        stat_onion_sub: "IP-private overlay",
+        stat_onion_sub: "Hides IP",
         stat_i2p: "I2P (.b32.i2p)",
-        stat_i2p_sub: "Garlic-routed overlay",
-        stat_total: "Total Listed",
-        stat_tls_sub: "{n} HTTPS / SSL",
-        stat_cors_sub: "{n} Web / CORS",
-        live_title: "Live Monero Public Nodes List",
-        placeholder: "Filter by URL, hostname, or port (press /)",
-        random_btn: "Pick Random Node",
+        stat_i2p_sub: "I2P network",
+        stat_total: "Total",
+        stat_tls_sub: "{n} HTTPS",
+        stat_cors_sub: "{n} CORS",
+        live_title: "Public Nodes",
+        placeholder: "Search host, URL, or port (press /)",
+        random_btn: "Random Node",
         flt_all: "All",
-        flt_https: "HTTPS / SSL Only",
+        flt_https: "HTTPS",
         flt_cors: "Web / CORS",
-        flt_18089: "Restricted RPC (18089)",
-        helper_title: "Wallet Connection Details",
-        helper_sub: "Paste these exact values into Cake Wallet, Feather, Monero GUI, or Monerujo.",
-        hlp_host: "Node Address / Hostname",
+        flt_18089: "Port 18089",
+        helper_title: "Connection Details",
+        helper_sub: "Enter these in your wallet settings.",
+        hlp_host: "Host",
         hlp_port: "Port",
-        hlp_ssl: "SSL / TLS",
+        hlp_ssl: "SSL",
         ssl_on: "Enabled (HTTPS)",
-        ssl_off: "Disabled (HTTP)",
+        ssl_off: "Off (HTTP)",
         copy: "Copy",
         copied: "Copied!",
-        copy_url: "Copy Full URL",
-        wallet_setup: "Wallet Setup",
+        copy_url: "Copy URL",
+        wallet_setup: "Setup",
         test_rpc: "Test RPC",
-        testing_rpc: "Testing RPC...",
-        rpc_ok: "Online · Height {h} · {ms} ms",
-        rpc_mixed: "Cannot test http:// from HTTPS page (works normally in wallets).",
-        rpc_blocked: "Browser check blocked or timed out (CORS/network) — node may still work in wallets.",
-        tab_clear: "Clearnet Nodes",
-        tab_onion: "Tor (Onion) Nodes",
-        tab_i2p: "I2P Nodes",
-        tip_clear: "<strong>Clearnet tip:</strong> Fastest and easiest for newcomers. Prefer <strong>HTTPS</strong> nodes so your connection to the remote node is encrypted in transit.",
-        tip_onion: "<strong>Tor (.onion) tip:</strong> Hides your IP address from the node operator. Enable built-in Tor or Orbot in your wallet (Feather, Cake Wallet, Monerujo) before connecting.",
-        tip_i2p: "<strong>I2P (.b32.i2p) tip:</strong> Strong anonymity over the Invisible Internet Project. Requires an active local I2P router (e.g., <code>i2pd</code>) configured as your wallet's proxy.",
-        node_url: "Node Endpoint",
+        testing_rpc: "Testing...",
+        rpc_ok: "OK · Height {h} · {ms} ms",
+        rpc_mixed: "Can't test http:// from HTTPS page (works in wallets).",
+        rpc_blocked: "Blocked by browser CORS or timed out — may still work in wallets.",
+        tab_clear: "Clearnet",
+        tab_onion: "Tor (Onion)",
+        tab_i2p: "I2P",
+        tip_clear: "Fastest option. Use <strong>HTTPS</strong> when available.",
+        tip_onion: "Hides your IP. Enable Tor or Orbot in your wallet first.",
+        tip_i2p: "Requires a local I2P router (e.g. <code>i2pd</code>) configured in your wallet.",
+        node_url: "Node",
         actions: "Actions",
         nodes_count: "{n} matching",
         recommended: "Recommended",
         badge_tls: "HTTPS",
         badge_http: "HTTP",
         badge_cors: "CORS",
-        no_nodes: "No matching nodes found. Try clearing your filter.",
+        no_nodes: "No matching nodes.",
         loading: "Loading...",
         fetch_failed: "Fetch failed: ",
         unavailable: "unavailable",
-        prev: "Previous",
+        prev: "Prev",
         next: "Next",
-        page_of: "Page {x} of {y}",
-        guide_title: "Quick-Start: How to Connect Your Wallet",
-        guide_intro: "New to Monero remote nodes? Click <strong>Wallet Setup</strong> on any node above (or <strong>Pick Random Node</strong>) to get its exact Hostname, Port, and SSL setting, then follow your wallet's steps below:",
+        page_of: "Page {x} / {y}",
+        guide_title: "Wallet Setup",
+        guide_intro: "Click <strong>Setup</strong> on any node above to get its Host, Port, and SSL setting:",
         w_cake: `<ol class="steps-list">
-          <li>Open <strong>Cake Wallet</strong> and go to <strong>Menu → Connection &amp; Sync → Manage Nodes</strong>.</li>
-          <li>Tap <strong>+ Add New Node</strong> and paste the <strong>Node Address / Hostname</strong> (without <code>http://</code> or <code>https://</code>) and <strong>Port</strong>.</li>
-          <li>Toggle <strong>Use SSL</strong> ON if the node uses <code>https://</code> (OFF for <code>http://</code>, <code>.onion</code>, or <code>.b32.i2p</code>).</li>
-          <li>Tap <strong>Test</strong> to verify connection, then select it as your active node.</li>
+          <li><strong>Menu → Connection &amp; Sync → Manage Nodes → + Add New Node</strong></li>
+          <li>Paste <strong>Host</strong> (no <code>http://</code> or <code>https://</code>) and <strong>Port</strong>.</li>
+          <li>Turn <strong>Use SSL</strong> ON for <code>https://</code> (OFF for <code>http://</code>, <code>.onion</code>, <code>.b32.i2p</code>).</li>
+          <li>Tap <strong>Test</strong>, then select the node.</li>
         </ol>`,
         w_feather: `<ol class="steps-list">
-          <li>Open <strong>Feather Wallet</strong> and go to <strong>File → Settings → Network → Node</strong>.</li>
-          <li>Select <strong>Custom</strong> node mode and click <strong>Add</strong>.</li>
-          <li>Enter the full URL or <strong>Host</strong> + <strong>Port</strong>; Feather routes <code>.onion</code> nodes over its built-in Tor automatically when Tor is enabled.</li>
-          <li>Right-click the added node and choose <strong>Connect</strong>.</li>
+          <li><strong>File → Settings → Network → Node → Custom → Add</strong></li>
+          <li>Enter URL or <strong>Host + Port</strong> (<code>.onion</code> routes over built-in Tor automatically).</li>
+          <li>Right-click the node → <strong>Connect</strong>.</li>
         </ol>`,
         w_gui: `<ol class="steps-list">
-          <li>In the official <strong>Monero GUI</strong>, open <strong>Settings → Node → Remote node</strong> (or choose <strong>Simple mode</strong> on setup).</li>
-          <li>Enter the <strong>Address</strong> (hostname only, e.g. <code>xmr.support</code>) and <strong>Port</strong> (e.g. <code>18089</code> or <code>18081</code>).</li>
-          <li>Leave username/password blank for public nodes, then click <strong>Connect</strong>.</li>
+          <li><strong>Settings → Node → Remote node</strong> (or <strong>Simple mode</strong>).</li>
+          <li>Enter <strong>Address</strong> (host only, e.g. <code>xmr.support</code>) and <strong>Port</strong>.</li>
+          <li>Leave username/password blank → <strong>Connect</strong>.</li>
         </ol>`,
         w_monerujo: `<ol class="steps-list">
-          <li>On the <strong>Monerujo</strong> home screen, tap the active node bar at the top and choose <strong>Add Node</strong>.</li>
-          <li>Paste the <strong>Hostname</strong> and <strong>Port</strong> (e.g. <code>18089</code>), and optionally tap <strong>Test</strong>.</li>
-          <li>For <code>.onion</code> nodes, enable <strong>Orbot</strong> first so Monerujo routes traffic over Tor.</li>
+          <li>Tap the node bar at the top → <strong>Add Node</strong>.</li>
+          <li>Paste <strong>Host</strong> and <strong>Port</strong>, then tap <strong>Test</strong>.</li>
+          <li>Start <strong>Orbot</strong> first if using an <code>.onion</code> node.</li>
         </ol>`,
-        privacy_title: "Privacy & Security with Remote Nodes",
-        priv_safe_t: "What a remote node CANNOT do",
-        priv_safe_l: `<li><strong>Cannot steal your XMR:</strong> Your private spend key and seed never leave your device.</li>
-          <li><strong>Cannot see your balance or recipients:</strong> Stealth addresses, RingCT, and ring signatures stay encrypted and private.</li>
-          <li><strong>Cannot forge transactions:</strong> All transactions are signed locally inside your wallet before broadcast.</li>`,
-        priv_warn_t: "What to keep in mind",
-        priv_warn_l: `<li><strong>IP &amp; broadcast timing:</strong> A clearnet node sees your IP address when you sync or broadcast—use <strong>Tor (.onion)</strong>, <strong>I2P</strong>, or a trusted VPN if you want IP privacy.</li>
-          <li><strong>Transport encryption:</strong> Plain <code>http://</code> clearnet traffic is unencrypted on the network; prefer <code>https://</code> on clearnet.</li>
-          <li><strong>Uptime varies:</strong> Community nodes are volunteer-run—if one stalls, switch to another with <strong>Pick Random Node</strong>.</li>`,
-        sovereign_tip: "<strong>Community ethos:</strong> Public remote nodes make Monero accessible in seconds, especially for mobile wallets and newcomers. When you are ready for maximum sovereignty and zero metadata leakage, consider running your own local or home full node!",
-        overview: "About This Directory",
-        ov_p1: "This dashboard serves as a lightweight, zero-dependency directory parsing live data from community node aggregators. It lets you quickly search, filter, and copy operational Monero RPC endpoints across Clearnet, Tor, and I2P without sifting through raw JSON.",
-        f1: "<strong>Multi-Network Support:</strong> Organizes endpoints cleanly across Clearnet, Tor (Onion), and I2P.",
-        f2: "<strong>Wallet-Ready Formatting:</strong> Splits each URL into Hostname, Port, and SSL mode for one-click pasting.",
-        f3: "<strong>Privacy Hygiene Strategy:</strong> Excludes raw direct-IP clearnet endpoints to favor domain-routed and overlay nodes.",
-        f4: "<strong>Zero Tracking &amp; Open Source:</strong> Pure Vanilla HTML, CSS, and JS with 20-row pagination for instant load times.",
+        privacy_title: "Remote Node Privacy",
+        priv_safe_t: "What it CANNOT do",
+        priv_safe_l: `<li><strong>Spend your XMR:</strong> Keys and seed never leave your device.</li>
+          <li><strong>See balances or recipients:</strong> Hidden by stealth addresses, RingCT, and ring signatures.</li>
+          <li><strong>Forge transactions:</strong> Signed locally before broadcast.</li>`,
+        priv_warn_t: "What to know",
+        priv_warn_l: `<li><strong>IP visibility:</strong> Clearnet nodes see your IP and broadcast timing. Use <strong>Tor</strong>, <strong>I2P</strong>, or a VPN to hide it.</li>
+          <li><strong>Encryption:</strong> Plain <code>http://</code> is unencrypted; prefer <code>https://</code> on clearnet.</li>
+          <li><strong>Uptime:</strong> Volunteer-run nodes go offline sometimes — hit <strong>Random Node</strong> to switch.</li>`,
+        sovereign_tip: "For maximum privacy and independence, run your own node when you can.",
+        overview: "About",
+        ov_p1: "Static frontend for public Monero RPC lists from monero.fail (updated hourly). Direct-IP clearnet endpoints are filtered out.",
         source: "Source: ",
-        last_update: "Last feed load: ",
+        last_update: "Loaded: ",
         lang_btn: "中文",
-        issues: "Report Issue / Comment",
-        donate_title: "☕ Support This Project",
-        donate_copy: "Click to copy XMR address",
+        issues: "Report Issue",
+        donate_title: "☕ Donate XMR",
+        donate_copy: "Click to copy",
         donate_copied: "Copied!"
       },
       zh: {
-        eyebrow: "门罗币 (Monero) 实时公共节点目录",
+        eyebrow: "实时 XMR 节点",
         title: "门罗币公共节点",
-        nav_guide: "连接指南",
+        nav_guide: "钱包设置",
         nav_privacy: "隐私须知",
-        hero_sub: "浏览社区运营的明网、Tor (洋葱) 和 I2P 门罗币远程节点。一键复制主机名、端口和 SSL 配置到钱包——无需本地同步全节点区块链。",
-        stat_clear: "明网节点",
+        hero_sub: "提供明网、Tor 和 I2P 门罗币公共远程节点。选好节点，复制主机与端口即可连接。",
+        stat_clear: "明网",
         stat_onion: "Tor (.onion)",
-        stat_onion_sub: "隐藏 IP 隐私网络",
+        stat_onion_sub: "隐藏 IP",
         stat_i2p: "I2P (.b32.i2p)",
-        stat_i2p_sub: "大蒜路由匿名网络",
-        stat_total: "节点总数",
-        stat_tls_sub: "{n} 个 HTTPS / SSL",
-        stat_cors_sub: "{n} 个浏览器 CORS",
-        live_title: "门罗币 (Monero) 公共节点实时列表",
-        placeholder: "按 URL、主机名或端口搜索过滤 (按 / 聚焦)",
-        random_btn: "随机推荐节点",
+        stat_i2p_sub: "I2P 匿名网络",
+        stat_total: "总计",
+        stat_tls_sub: "{n} HTTPS",
+        stat_cors_sub: "{n} CORS",
+        live_title: "公共节点列表",
+        placeholder: "搜索主机名、URL 或端口 (按 /)",
+        random_btn: "随机节点",
         flt_all: "全部",
-        flt_https: "仅 HTTPS / SSL",
+        flt_https: "仅 HTTPS",
         flt_cors: "网页 / CORS",
-        flt_18089: "受限公共 RPC (18089)",
-        helper_title: "钱包连接参数助手",
-        helper_sub: "将以下拆解好的参数直接粘贴到 Cake Wallet、Feather、官方 GUI 或 Monerujo 钱包中。",
-        hlp_host: "节点地址 / 主机名",
+        flt_18089: "18089 端口",
+        helper_title: "连接参数",
+        helper_sub: "复制到钱包节点设置中：",
+        hlp_host: "主机名",
         hlp_port: "端口",
-        hlp_ssl: "SSL / TLS",
-        ssl_on: "启用 (HTTPS)",
+        hlp_ssl: "SSL",
+        ssl_on: "开启 (HTTPS)",
         ssl_off: "关闭 (HTTP)",
         copy: "复制",
-        copied: "已复制！",
-        copy_url: "复制完整 URL",
-        wallet_setup: "钱包配置",
+        copied: "已复制",
+        copy_url: "复制 URL",
+        wallet_setup: "配置",
         test_rpc: "测试 RPC",
-        testing_rpc: "正在测试 RPC...",
-        rpc_ok: "在线 · 区块高度 {h} · {ms} ms",
-        rpc_mixed: "无法在 HTTPS 页面中直接测试 http://（在钱包中可正常使用）。",
-        rpc_blocked: "浏览器检测被拦截或超时（CORS/网络限制）——在钱包客户端中仍可能正常可用。",
-        tab_clear: "明网节点",
-        tab_onion: "Tor (洋葱) 节点",
-        tab_i2p: "I2P 节点",
-        tip_clear: "<strong>明网提示：</strong> 新手最快、最容易上手。建议优先选择带 <strong>HTTPS</strong> 标记的节点，以确保钱包与节点间的通信加密。",
-        tip_onion: "<strong>Tor (.onion) 提示：</strong> 可对节点运营者隐藏您的真实 IP 地址。连接前请在钱包（Feather、Cake Wallet、Monerujo）中启用内置 Tor 或 Orbot。",
-        tip_i2p: "<strong>I2P (.b32.i2p) 提示：</strong> 基于 I2P 网络提供高强度匿名性。需要本地运行 I2P 路由器（如 <code>i2pd</code>）并在钱包中配置代理。",
-        node_url: "节点端点",
+        testing_rpc: "测试中...",
+        rpc_ok: "正常 · 高度 {h} · {ms} ms",
+        rpc_mixed: "HTTPS 页面无法直接测试 http://（钱包里可正常使用）。",
+        rpc_blocked: "浏览器检测被 CORS 拦截或超时 — 钱包客户端里仍可能可用。",
+        tab_clear: "明网",
+        tab_onion: "Tor (洋葱)",
+        tab_i2p: "I2P",
+        tip_clear: "速度最快，明网优先选 <strong>HTTPS</strong>。",
+        tip_onion: "可隐藏真实 IP，需在钱包里先启用 Tor 或 Orbot。",
+        tip_i2p: "需在本地运行 I2P 路由器（如 <code>i2pd</code>）并在钱包中设置代理。",
+        node_url: "节点",
         actions: "操作",
-        nodes_count: "共 {n} 个匹配节点",
-        recommended: "官方推荐",
+        nodes_count: "{n} 个节点",
+        recommended: "推荐",
         badge_tls: "HTTPS",
         badge_http: "HTTP",
         badge_cors: "CORS",
-        no_nodes: "未找到匹配的节点，请尝试清空筛选条件。",
-        loading: "加载刷新中...",
-        fetch_failed: "获取失败: ",
-        unavailable: "信号不可用",
+        no_nodes: "没有匹配的节点。",
+        loading: "加载中...",
+        fetch_failed: "加载失败: ",
+        unavailable: "不可用",
         prev: "上一页",
         next: "下一页",
-        page_of: "第 {x} 页，共 {y} 页",
-        guide_title: "新手快速指南：如何连接到钱包",
-        guide_intro: "第一次使用门罗币远程节点？点击上方任意节点的 <strong>钱包配置</strong>（或 <strong>随机推荐节点</strong>）获取主机名、端口和 SSL 设置，然后按以下钱包步骤操作：",
+        page_of: "{x} / {y}",
+        guide_title: "钱包设置",
+        guide_intro: "点击上方任意节点的 <strong>配置</strong> 获取主机、端口和 SSL，然后按以下步骤操作：",
         w_cake: `<ol class="steps-list">
-          <li>打开 <strong>Cake Wallet</strong>，进入 <strong>菜单 → 连接与同步 (Connection &amp; Sync) → 管理节点 (Manage Nodes)</strong>。</li>
-          <li>点击 <strong>添加新节点</strong>，分别粘贴 <strong>节点地址 / 主机名</strong>（不要带 <code>http://</code> 或 <code>https://</code>）和 <strong>端口</strong>。</li>
-          <li>如果节点是 <code>https://</code>，请开启 <strong>使用 SSL</strong>（<code>http://</code>、<code>.onion</code> 或 <code>.b32.i2p</code> 请关闭）。</li>
-          <li>点击 <strong>测试 (Test)</strong> 验证连通性，然后选中启用即可。</li>
+          <li><strong>菜单 → 连接与同步 → 管理节点 → 添加新节点</strong></li>
+          <li>粘贴<strong>主机名</strong>（不带 <code>http://</code> 或 <code>https://</code>）和<strong>端口</strong>。</li>
+          <li><code>https://</code> 节点开启 <strong>SSL</strong>（<code>http://</code>、<code>.onion</code>、<code>.b32.i2p</code> 关闭）。</li>
+          <li>点 <strong>测试</strong> 验证后选中即可。</li>
         </ol>`,
         w_feather: `<ol class="steps-list">
-          <li>打开 <strong>Feather Wallet</strong>，前往 <strong>File → Settings → Network → Node</strong>。</li>
-          <li>选择 <strong>Custom</strong> 自定义模式并点击 <strong>Add</strong>。</li>
-          <li>输入完整 URL 或 <strong>主机 + 端口</strong>；启用内置 Tor 后，Feather 会自动通过 Tor 连接 <code>.onion</code> 节点。</li>
-          <li>右键点击添加的节点并选择 <strong>Connect</strong>。</li>
+          <li><strong>File → Settings → Network → Node → Custom → Add</strong></li>
+          <li>填写 URL 或<strong>主机 + 端口</strong>（启用内置 Tor 后自动支持 <code>.onion</code>）。</li>
+          <li>右键节点 → <strong>Connect</strong>。</li>
         </ol>`,
         w_gui: `<ol class="steps-list">
-          <li>在官方 <strong>Monero GUI</strong> 钱包中进入 <strong>设置 (Settings) → 节点 (Node) → 远程节点 (Remote node)</strong>（或在初始化时选择<strong>简易模式</strong>）。</li>
-          <li>输入 <strong>地址</strong>（仅主机名，如 <code>xmr.support</code>）和 <strong>端口</strong>（如 <code>18089</code> 或 <code>18081</code>）。</li>
-          <li>公共节点无需填写用户名和密码，点击 <strong>连接 (Connect)</strong> 即可。</li>
+          <li><strong>设置 → 节点 → 远程节点</strong>（或初始化选<strong>简易模式</strong>）。</li>
+          <li>填入<strong>地址</strong>（仅主机名，如 <code>xmr.support</code>）和<strong>端口</strong>。</li>
+          <li>用户名和密码留空 → <strong>连接</strong>。</li>
         </ol>`,
         w_monerujo: `<ol class="steps-list">
-          <li>在 <strong>Monerujo</strong> 首页顶部点击当前节点栏，选择 <strong>Add Node</strong>。</li>
-          <li>粘贴 <strong>主机名</strong> 和 <strong>端口</strong>（例如 <code>18089</code>），可点击 <strong>Test</strong> 测试。</li>
-          <li>如需使用 <code>.onion</code> 节点，请先打开 <strong>Orbot</strong> 让 Monerujo 通过 Tor 路由流量。</li>
+          <li>点击顶部节点栏 → <strong>Add Node</strong>。</li>
+          <li>粘贴<strong>主机名</strong>和<strong>端口</strong>，点 <strong>Test</strong>。</li>
+          <li>使用 <code>.onion</code> 节点需先启动 <strong>Orbot</strong>。</li>
         </ol>`,
-        privacy_title: "远程节点的隐私与安全须知",
-        priv_safe_t: "远程节点【无法】做到：",
-        priv_safe_l: `<li><strong>无法盗取您的 XMR：</strong> 您的私钥和助记词永远不会离开您的设备。</li>
-          <li><strong>无法查看余额或收款人：</strong> 门罗币的隐身地址、RingCT 和环签名全程保障交易金额与地址隐私。</li>
-          <li><strong>无法伪造交易：</strong> 所有交易均在您本地钱包内完成签名后再广播。</li>`,
-        priv_warn_t: "使用远程节点需要注意：",
-        priv_warn_l: `<li><strong>IP 地址与广播时间：</strong> 明网节点运营商能看到您的 IP 和广播时间——如需隐藏 IP，请使用 <strong>Tor (.onion)</strong>、<strong>I2P</strong> 或可信 VPN。</li>
-          <li><strong>传输加密：</strong> 纯 <code>http://</code> 明网通信未加密，明网环境下请优先选用 <code>https://</code> 节点。</li>
-          <li><strong>在线率波动：</strong> 公共节点由社区志愿者维护，如遇卡顿可通过 <strong>随机推荐节点</strong> 切换。</li>`,
-        sovereign_tip: "<strong>社区理念：</strong> 公共远程节点让新手和手机钱包用户能在几秒钟内使用门罗币。当您有条件时，非常建议在本地或家庭设备上运行自己的全节点，以实现最高主权与零元数据泄露！",
-        overview: "关于本目录",
-        ov_p1: "本仪表板是一个零依赖的轻量级目录界面，实时解析社区节点聚合器的数据。让您无需翻阅原始 JSON，即可快速搜索、筛选并复制明网、Tor 和 I2P 门罗币 RPC 节点。",
-        f1: "<strong>多网络支持：</strong> 清晰分类展示明网、Tor (洋葱) 和 I2P 端点。",
-        f2: "<strong>钱包友好格式：</strong> 自动拆解主机名、端口和 SSL 开关，一键复制即用。",
-        f3: "<strong>隐私策略过滤：</strong> 主动排除裸 IP 明网节点，鼓励使用域名路由与匿名覆盖网络。",
-        f4: "<strong>零追踪与开源：</strong> 纯原生 HTML/CSS/JS 构建，20 行分页秒级加载。",
+        privacy_title: "隐私与安全",
+        priv_safe_t: "远程节点做不到：",
+        priv_safe_l: `<li><strong>动用你的 XMR：</strong> 私钥和助记词始终留在本地。</li>
+          <li><strong>查看余额或收款人：</strong> 隐身地址、RingCT 和环签名全程加密。</li>
+          <li><strong>伪造交易：</strong> 交易在本地签名后再广播。</li>`,
+        priv_warn_t: "需要注意：",
+        priv_warn_l: `<li><strong>IP 暴露：</strong> 明网节点能看到你的 IP 和广播时间，需要匿名请用 <strong>Tor</strong>、<strong>I2P</strong> 或 VPN。</li>
+          <li><strong>传输加密：</strong> 明网优先选 <code>https://</code>，避免明文 <code>http://</code>。</li>
+          <li><strong>节点波动：</strong> 公共节点由志愿者维护，离线时点<strong>随机节点</strong>切换即可。</li>`,
+        sovereign_tip: "有条件时，运行自己的全节点最安全。",
+        overview: "关于",
+        ov_p1: "基于 monero.fail 节点列表的静态前端（每小时更新），自动过滤明网裸 IP 节点。",
         source: "数据源: ",
-        last_update: "最后刷新: ",
+        last_update: "加载时间: ",
         lang_btn: "English",
-        issues: "报告问题 / 留言评论",
-        donate_title: "☕ 支持本项目",
-        donate_copy: "点击复制 XMR 地址",
-        donate_copied: "已复制！"
+        issues: "反馈问题",
+        donate_title: "☕ 捐赠 XMR",
+        donate_copy: "点击复制",
+        donate_copied: "已复制"
       }
     };
 
